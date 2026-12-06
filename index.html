@@ -1,13 +1,120 @@
-<!DOCTYPE HTML>
-<html lang="en" style="min-height:100%;">
-<meta http-equiv="refresh" content="0; URL=https://dahnialsyauqy.notion.site/"> <!-- edit this line -->
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dahnial Syauqy — PhD Student, Lecturer, Engineer</title>
+<meta name="description" content="Academic portfolio of Dahnial Syauqy: research, career and publications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#about" class="brand" id="brand"></a>
+    <nav id="menu">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#career">Career</a><a href="#education">Education</a><a href="#publications">Publications</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn-contact"><i class="ti ti-mail"></i><span>Contact</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+    </div>
+  </div>
+</header>
 
-<body style="background:black;">
-    <h1>Loading...</h1>
+<main>
+<section id="about" class="wrap hero">
+  <div class="photo-wrap">
+    <div class="ring"><div class="photos" id="photos"></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div>
+    <p class="eyebrow" id="role"></p>
+    <h1 id="name"></h1>
+    <p class="bio" id="bio"></p>
+    <p class="lab" id="lab"></p>
+    <div class="pills" id="mainProfiles"></div>
+  </div>
+</section>
+
+<section class="wrap grid-2 reveal">
+  <div class="dark-card">
+    <p class="eyebrow light">Current research</p>
+    <h2 class="serif" id="crTitle"></h2>
+    <p class="kw" id="crKw"></p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">At a glance</p>
+    <div class="stats" id="stats"></div>
+    <div class="links" id="otherProfiles"></div>
+  </div>
+</section>
+
+<section id="research" class="wrap reveal">
+  <p class="eyebrow">Research themes</p>
+  <div class="themes" id="themes"></div>
+</section>
+
+<section id="career" class="wrap reveal">
+  <p class="eyebrow">Career journey</p>
+  <div class="card timeline-card"><ol class="timeline" id="timeline"></ol></div>
+</section>
+
+<section class="wrap reveal">
+  <div class="dark-card map-card">
+    <p class="eyebrow light">Studied and worked in</p>
+    <svg id="map" viewBox="0 0 680 300" role="img" aria-label="World map highlighting Indonesia, Taiwan and Hungary"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section id="education" class="wrap edu-grid reveal">
+  <div>
+    <p class="eyebrow">Education</p>
+    <div class="edu" id="edu"></div>
+    <div class="training" id="training"></div>
+  </div>
+  <div>
+    <p class="eyebrow">Teaching</p>
+    <ul class="card teach" id="teach"></ul>
+  </div>
+</section>
+
+<section id="publications" class="wrap reveal">
+  <p class="eyebrow">Publications</p>
+  <div class="pub-tools">
+    <div class="filters" id="filters"></div>
+    <label class="search"><i class="ti ti-search"></i><input id="search" type="search" placeholder="Search title, author, venue"></label>
+  </div>
+  <div class="pub-table" id="pubs"><p class="muted pad">Loading publications…</p></div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <p class="eyebrow">Contact</p>
+  <div class="dark-card contact">
+    <div>
+      <h2 class="serif">Open to research collaboration</h2>
+      <p class="kw" id="loc"></p>
+    </div>
+    <div class="contact-links" id="contactLinks"></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot"><span id="copy"></span><span id="updated"></span></footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="ti ti-arrow-up"></i></button>
+
+<dialog id="bibDialog">
+  <div class="dlg-head"><strong>BibTeX</strong><div><button id="copyBib" class="small-btn">Copy</button><button id="closeBib" class="small-btn" aria-label="Close"><i class="ti ti-x"></i></button></div></div>
+  <pre id="bibText"></pre>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>
