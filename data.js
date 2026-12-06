@@ -2,7 +2,7 @@
 window.SITE = {
   name: "Dahnial Syauqy",
   role: "PhD Student · Lecturer · Engineer",
-  bio: "PhD student, lecturer and engineer with experience in both industry and academia. Skilled in embedded systems, signal processing (especially voice), pattern recognition and machine learning. Currently a PhD student at the University of Debrecen, Hungary, and a member of the Autonomous & Assistive Robotics Research Lab. My current research applies machine learning and signal processing on edge devices and robotics.",
+  bio: "PhD student, lecturer and engineer with experience in both industry and academia. Skilled in embedded systems, signal processing (especially voice), pattern recognition and machine learning. My current expertise is in mobile robotics, especially reinforcement learning for multi-robot coordination and navigation. Currently a PhD student at the University of Debrecen, Hungary, and a member of the Autonomous & Assistive Robotics Research Lab. My current research applies machine learning and signal processing on edge devices and robotics.",
   lab: { name: "A2R Lab — Autonomous & Assistive Robotics Research Lab", url: "https://a2rlab.github.io/" },
   photos: ["assets/photo1.jpg", "assets/photo2.jpg"],
 
@@ -25,11 +25,11 @@ window.SITE = {
 
   currentResearch: {
     title: "Reinforcement learning for mobile robot navigation in dynamic environments",
-    keywords: ["Person following", "Multi-robot systems", "Sim-to-real"]
+    keywords: ["Person following", "Multi-robot systems", "Motion planning"]
   },
 
   themes: [
-    { title: "RL-based navigation", text: "Mobile robots in dynamic environments, person following and sim-to-real transfer." },
+    { title: "RL-based navigation", text: "Mobile robots in dynamic environments, person following and motion planning." },
     { title: "Multi-robot systems", text: "Multi-agent reinforcement learning for coverage and coordination." },
     { title: "Embedded ML", text: "Machine learning on edge devices, microcontrollers and FPGA." },
     { title: "Speech and signals", text: "Voice processing, emotion recognition and biomedical signal analysis." }
@@ -45,11 +45,6 @@ window.SITE = {
     { year: "2025", title: "PhD student", place: "University of Debrecen", current: true }
   ],
 
-  places: [
-    { country: "Indonesia", id: 360, coord: [112.6, -7.9], note: "B.Eng., lecturer" },
-    { country: "Taiwan", id: 158, coord: [121.2, 24.9], note: "M.Sc." },
-    { country: "Hungary", id: 348, coord: [21.6, 47.5], note: "PhD", current: true }
-  ],
 
   education: [
     { years: "2025 – now", degree: "PhD (ongoing)", place: "University of Debrecen, Hungary", current: true },

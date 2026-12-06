@@ -24,7 +24,6 @@
     `<div class="card ${e.current ? "current" : ""}"><p class="yrs">${esc(e.years)}</p><h3>${esc(e.degree)}</h3><p class="pl">${esc(e.place)}</p></div>`).join("");
   $("training").innerHTML = "Training: " + S.training.map(t => `${esc(t.title)} — ${esc(t.place)} (${esc(t.year)})`).join(" · ");
   $("teach").innerHTML = S.teaching.map(t => `<li>${esc(t)}</li>`).join("");
-  $("legend").innerHTML = S.places.map(p => `<span><i class="${p.current ? "cur" : ""}"></i>${esc(p.country)} · ${esc(p.note)}</span>`).join("");
   $("loc").innerHTML = `<i class="ti ti-map-pin"></i> ${esc(S.contact.location)}`;
   $("contactLinks").innerHTML =
     S.contact.emails.map(e => `<a href="mailto:${e}"><i class="ti ti-mail"></i>${esc(e)}</a>`).join("") +
@@ -66,26 +65,6 @@
   addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 500), { passive: true });
   toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
-  /* ---------- World map ---------- */
-  if (window.d3 && window.topojson) {
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json()).then(w => {
-      const svg = d3.select("#map");
-      const feats = topojson.feature(w, w.objects.countries).features;
-      const proj = d3.geoNaturalEarth1().center([72, 22]).scale(280).translate([340, 150]);
-      const path = d3.geoPath(proj);
-      const hl = {}; S.places.forEach(p => hl[p.id] = p.current ? "#ffffff" : "#8FB3D9");
-      svg.append("g").selectAll("path").data(feats).join("path").attr("d", path)
-        .attr("fill", d => hl[+d.id] || "#22384F").attr("stroke", "#14263A").attr("stroke-width", .5);
-      const pts = S.places.map(p => proj(p.coord));
-      for (let i = 0; i < pts.length - 1; i++) {
-        const [a, b] = [pts[i], pts[i + 1]];
-        const arc = svg.append("path").attr("fill", "none").attr("stroke", "#8FB3D9").attr("stroke-width", 1.6)
-          .attr("d", `M${a[0]},${a[1]} Q${(a[0] + b[0]) / 2},${Math.min(a[1], b[1]) - 55} ${b[0]},${b[1]}`).attr("stroke-dasharray", "5 4");
-      }
-      pts.forEach((q, i) => svg.append("circle").attr("cx", q[0]).attr("cy", q[1]).attr("r", S.places[i].current ? 6 : 4.5)
-        .attr("fill", S.places[i].current ? "#fff" : "#8FB3D9").attr("stroke", "#14263A").attr("stroke-width", 1.5));
-    }).catch(() => {});
-  }
 
   /* ---------- BibTeX ---------- */
   function parseBib(text) {
